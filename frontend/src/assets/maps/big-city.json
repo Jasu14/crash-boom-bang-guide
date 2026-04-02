@@ -1,0 +1,10 @@
+{
+  "id": "big-city",
+  "name": { "en": "Big City", "es": "Gran Ciudad" },
+  "winCondition": "collect",
+  "startTileId": "t1",
+  "keyObjectCount": 2,
+  "tiles": [
+    { "id": "t1", "x": 50, "y": 250, "type": "start", "next": [], "isKeySpawn": false }
+  ]
+}

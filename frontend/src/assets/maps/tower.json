@@ -1,0 +1,12 @@
+{
+  "id": "tower",
+  "name": { "en": "Tower", "es": "Torre" },
+  "winCondition": "goal",
+  "startTileId": "t1",
+  "goalTileId": "t2",
+  "keyObjectCount": 2,
+  "tiles": [
+    { "id": "t1", "x": 50, "y": 250, "type": "start", "next": ["t2"], "isKeySpawn": false },
+    { "id": "t2", "x": 150, "y": 250, "type": "goal", "next": [], "isKeySpawn": false }
+  ]
+}

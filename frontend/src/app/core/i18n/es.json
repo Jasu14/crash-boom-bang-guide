@@ -1,0 +1,137 @@
+{
+  "app": {
+    "title": "Crash Boom Bang - Asistente de Speedrun"
+  },
+  "setup": {
+    "title": "Configuración de Partida",
+    "subtitle": "Selecciona el modo de juego para empezar",
+    "newFile": "Nuevo Archivo",
+    "newFileSub": "Empieza una partida desde cero",
+    "newGamePlus": "New Game+",
+    "newGamePlusSub": "Continúa con objetos de una partida anterior",
+    "magnifyingGlasses": "Lupas",
+    "spatulas": "Espátulas",
+    "magnifyingGlassesHint": "Revela la ubicación de objetos clave",
+    "spatulasHint": "Da la vuelta a casillas de minijuego para recoger objetos",
+    "startRun": "Empezar Partida",
+    "itemsCarryOver": "Objetos heredados de la partida anterior"
+  },
+  "board": {
+    "level": "Nivel",
+    "currentPosition": "Posición Actual",
+    "noPosition": "Haz clic en una casilla para fijar tu posición",
+    "restart": "Reiniciar Run",
+    "advanceBoard": "Avanzar Tablero",
+    "keyObjects": "Objetos Clave",
+    "objectPossible": "Posible",
+    "objectConfirmed": "Confirmado",
+    "objectCollected": "Recogido",
+    "needsFlip": "Necesita Espátula",
+    "flipped": "Volteada",
+    "flipTile": "Usar Espátula",
+    "spatulasLeft": "Espátulas restantes",
+    "magnifyingGlassesLeft": "Lupas restantes",
+    "useLupa": "Usar Lupa",
+    "allObjectsCollected": "¡Todos los objetos clave recogidos!",
+    "goalReached": "¡Meta alcanzada!",
+    "tileTypes": {
+      "normal": "Normal",
+      "minigame": "Minijuego",
+      "danger": "Peligro",
+      "event": "Evento",
+      "start": "Inicio",
+      "goal": "Meta",
+      "item": "Objeto",
+      "points-plus": "+ Puntos",
+      "points-minus": "- Puntos",
+      "cage": "Jaula",
+      "intersection": "Intersección"
+    },
+    "cageWarning": "¡Mapa alternativo! Recomendación: Vuelve al mapa principal"
+  },
+  "strategy": {
+    "title": "Asesor de Estrategia",
+    "recommendation": "Recomendación",
+    "roll": "Tira el dado normalmente",
+    "useItem": "Usar objeto",
+    "distance": "Distancia",
+    "risk": "Riesgo",
+    "safe": "Seguro",
+    "avoidableDanger": "Evitable (elige bifurcación)",
+    "forcedDanger": "¡Peligroso!",
+    "noItems": "No hay objetos de movimiento forzado disponibles",
+    "goalReachable": "Meta alcanzable a distancia",
+    "allSafe": "¡Todas las tiradas del dado son seguras. Tira normalmente!",
+    "useMoveItem": "Usa objeto de {item} pasos para asegurar",
+    "dangerAt": "Peligro a distancias: {distances}",
+    "steps": "pasos",
+    "items": {
+      "move1": "1 Paso",
+      "move3": "3 Pasos",
+      "move6": "6 Pasos"
+    }
+  },
+  "levelComplete": {
+    "title": "¡Nivel Completado!",
+    "levelCleared": "¡{level} superado!",
+    "nextLevel": "Siguiente Nivel",
+    "allComplete": "¡Todos los niveles completados! ¡Enhorabuena!",
+    "backToSetup": "Volver a Configuración"
+  },
+  "language": {
+    "en": "English",
+    "es": "Español"
+  },
+  "editor": {
+    "title": "Editor de Mapas",
+    "editTile": "Editar",
+    "addTile": "Añadir",
+    "connect": "Conectar",
+    "disconnect": "Desconectar",
+    "deleteTile": "Eliminar",
+    "boardSettings": "Configuración del Tablero",
+    "tileProperties": "Propiedades de Casilla",
+    "export": "Exportar JSON",
+    "import": "Importar JSON",
+    "allUnidirectional": "Todo Unidireccional",
+    "clearAll": "Limpiar Todo",
+    "noSelection": "Haz clic en una casilla para editar sus propiedades",
+    "id": "ID",
+    "type": "Tipo",
+    "nameEn": "Nombre (EN)",
+    "nameEs": "Nombre (ES)",
+    "labelEn": "Etiqueta (EN)",
+    "labelEs": "Etiqueta (ES)",
+    "descEn": "Descripción (EN)",
+    "descEs": "Descripción (ES)",
+    "winCondition": "Condición de Victoria",
+    "startTile": "Casilla de Inicio",
+    "goalTile": "Casilla de Meta",
+    "keyObjects": "Objetos Clave",
+    "keySpawn": "Genera Objeto",
+    "bidirectional": "Bidireccional",
+    "connections": "Conexiones",
+    "connectHint": "Shift+Clic en dos casillas para conectar",
+    "disconnectHint": "Ctrl+Shift+Clic para desconectar",
+    "deleteHint": "Clic derecho para eliminar casilla",
+    "backToSetup": "Volver",
+    "validation": {
+      "missingStart": "Casilla de inicio no encontrada",
+      "missingGoal": "Casilla de meta requerida",
+      "brokenLink": "Enlace roto: {from} → {to}"
+    },
+    "winConditions": {
+      "goal": "Carrera a la Meta",
+      "collect": "Recolectar Objetos",
+      "manual": "Manual"
+    }
+  },
+  "levels": {
+    "port-town": "Puerto",
+    "desert": "Desierto",
+    "big-city": "Gran Ciudad",
+    "volcano": "Volcán",
+    "deep-sea": "Profundidades",
+    "tower": "Torre"
+  }
+}

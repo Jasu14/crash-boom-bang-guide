@@ -1,0 +1,192 @@
+/* Crash Boom Bang Speedrun Guide - Global Styles */
+/* Crash Bandicoot themed: orange, tropical, fun */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  /* Crash Bandicoot palette */
+  --color-orange: #FF7B00;
+  --color-orange-light: #FFA344;
+  --color-orange-dark: #CC6200;
+  --color-yellow: #FFD700;
+  --color-red: #E53935;
+  --color-red-dark: #B71C1C;
+  --color-green: #43A047;
+  --color-green-light: #66BB6A;
+  --color-blue: #1E88E5;
+  --color-blue-light: #42A5F5;
+  --color-purple: #8E24AA;
+  --color-purple-light: #AB47BC;
+  --color-brown: #5D4037;
+  --color-brown-light: #795548;
+
+  /* Backgrounds */
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-header: #0f3460;
+  --bg-card: #1e2a4a;
+  --bg-card-hover: #253254;
+
+  /* Text */
+  --text-primary: #f0f0f0;
+  --text-secondary: #b0b0c0;
+  --text-muted: #707090;
+
+  /* Tile colors */
+  --tile-normal: #888888;
+  --tile-danger: #E53935;
+  --tile-event: #1E88E5;
+  --tile-minigame: #E53935;
+  --tile-start: #8E24AA;
+  --tile-goal: #8E24AA;
+  --tile-key-spawn: #FF7B00;
+  --tile-item: #FFD700;
+  --tile-points-plus: #FF7B00;
+  --tile-points-minus: #1A3A6B;
+  --tile-cage: #5C6BC0;
+  --tile-intersection: #888888;
+
+  /* Misc */
+  --border-radius: 8px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --transition: 0.2s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all var(--transition);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--color-orange);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 3px 0 var(--color-orange-dark), var(--shadow);
+}
+
+.btn-primary:hover {
+  background: var(--color-orange-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--color-orange-dark), 0 4px 12px rgba(255, 123, 0, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--color-orange-dark);
+}
+
+.btn-primary:disabled {
+  background: var(--text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-weight: 600;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+  border: 2px solid var(--color-orange);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--color-orange-light);
+}
+
+.btn-danger {
+  background: var(--color-red);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+  box-shadow: 0 3px 0 var(--color-red-dark);
+}
+
+.btn-danger:hover {
+  background: #EF5350;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 123, 0, 0.15);
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-orange);
+  margin-bottom: 1rem;
+}
+
+input[type="number"] {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--border-radius);
+  border: 2px solid var(--bg-card-hover);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  width: 80px;
+  text-align: center;
+  transition: border-color var(--transition);
+}
+
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--color-orange);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-orange-dark);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-orange);
+}

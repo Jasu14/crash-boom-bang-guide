@@ -1,0 +1,137 @@
+{
+  "app": {
+    "title": "Crash Boom Bang - Speedrun Assistant"
+  },
+  "setup": {
+    "title": "Game Setup",
+    "subtitle": "Select your game mode to get started",
+    "newFile": "New File",
+    "newFileSub": "Start a fresh run from scratch",
+    "newGamePlus": "New Game+",
+    "newGamePlusSub": "Continue with items from a previous run",
+    "magnifyingGlasses": "Magnifying Glasses",
+    "spatulas": "Spatulas",
+    "magnifyingGlassesHint": "Reveals key object locations",
+    "spatulasHint": "Flips minigame tiles to collect objects",
+    "startRun": "Start Run",
+    "itemsCarryOver": "Items carried over from previous run"
+  },
+  "board": {
+    "level": "Level",
+    "currentPosition": "Current Position",
+    "noPosition": "Click a tile to set your position",
+    "restart": "Restart Run",
+    "advanceBoard": "Advance Board",
+    "keyObjects": "Key Objects",
+    "objectPossible": "Possible",
+    "objectConfirmed": "Confirmed",
+    "objectCollected": "Collected",
+    "needsFlip": "Needs Spatula",
+    "flipped": "Flipped",
+    "flipTile": "Use Spatula",
+    "spatulasLeft": "Spatulas remaining",
+    "magnifyingGlassesLeft": "Magnifying Glasses remaining",
+    "useLupa": "Use Magnifying Glass",
+    "allObjectsCollected": "All key objects collected!",
+    "goalReached": "Goal reached!",
+    "tileTypes": {
+      "normal": "Normal",
+      "minigame": "Minigame",
+      "danger": "Danger",
+      "event": "Event",
+      "start": "Start",
+      "goal": "Goal",
+      "item": "Item",
+      "points-plus": "+ Points",
+      "points-minus": "- Points",
+      "cage": "Cage",
+      "intersection": "Intersection"
+    },
+    "cageWarning": "Go to alternate map! Recommendation: Return ASAP"
+  },
+  "strategy": {
+    "title": "Strategy Advisor",
+    "recommendation": "Recommendation",
+    "roll": "Roll the dice normally",
+    "useItem": "Use item",
+    "distance": "Distance",
+    "risk": "Risk",
+    "safe": "Safe",
+    "avoidableDanger": "Avoidable (choose fork)",
+    "forcedDanger": "Dangerous!",
+    "noItems": "No forced-movement items available",
+    "goalReachable": "Goal reachable at distance",
+    "allSafe": "All dice outcomes are safe. Roll normally!",
+    "useMoveItem": "Use {item}-step item to guarantee safety",
+    "dangerAt": "Danger at distances: {distances}",
+    "steps": "steps",
+    "items": {
+      "move1": "1-Step",
+      "move3": "3-Step",
+      "move6": "6-Step"
+    }
+  },
+  "levelComplete": {
+    "title": "Level Complete!",
+    "levelCleared": "{level} cleared!",
+    "nextLevel": "Next Level",
+    "allComplete": "All levels completed! Congratulations!",
+    "backToSetup": "Back to Setup"
+  },
+  "language": {
+    "en": "English",
+    "es": "Español"
+  },
+  "editor": {
+    "title": "Map Editor",
+    "editTile": "Edit",
+    "addTile": "Add",
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "deleteTile": "Delete",
+    "boardSettings": "Board Settings",
+    "tileProperties": "Tile Properties",
+    "export": "Export JSON",
+    "import": "Import JSON",
+    "allUnidirectional": "All One-Way",
+    "clearAll": "Clear All",
+    "noSelection": "Click a tile to edit its properties",
+    "id": "ID",
+    "type": "Type",
+    "nameEn": "Name (EN)",
+    "nameEs": "Name (ES)",
+    "labelEn": "Label (EN)",
+    "labelEs": "Label (ES)",
+    "descEn": "Description (EN)",
+    "descEs": "Description (ES)",
+    "winCondition": "Win Condition",
+    "startTile": "Start Tile",
+    "goalTile": "Goal Tile",
+    "keyObjects": "Key Objects Count",
+    "keySpawn": "Key Spawn",
+    "bidirectional": "Bidirectional",
+    "connections": "Connections",
+    "connectHint": "Shift+Click two tiles to connect",
+    "disconnectHint": "Ctrl+Shift+Click to disconnect",
+    "deleteHint": "Right-click to delete tile",
+    "backToSetup": "Back",
+    "validation": {
+      "missingStart": "Start tile not found",
+      "missingGoal": "Goal tile required",
+      "brokenLink": "Broken link: {from} → {to}"
+    },
+    "winConditions": {
+      "goal": "Race to Goal",
+      "collect": "Collect Objects",
+      "manual": "Manual"
+    }
+  },
+  "levels": {
+    "port-town": "Port Town",
+    "desert": "Desert",
+    "big-city": "Big City",
+    "volcano": "Volcano",
+    "deep-sea": "Deep Sea",
+    "tower": "Tower"
+  }
+}

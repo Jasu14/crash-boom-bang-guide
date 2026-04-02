@@ -1,0 +1,10 @@
+{
+  "id": "desert",
+  "name": { "en": "Desert", "es": "Desierto" },
+  "winCondition": "collect",
+  "startTileId": "t1",
+  "keyObjectCount": 3,
+  "tiles": [
+    { "id": "t1", "x": 50, "y": 250, "type": "start", "next": ["t2"], "isKeySpawn": false }
+  ]
+}

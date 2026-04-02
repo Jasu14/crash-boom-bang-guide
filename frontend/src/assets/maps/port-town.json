@@ -1,0 +1,220 @@
+{
+  "id": "port-town",
+  "name": {
+    "en": "Port Town",
+    "es": "Puerto"
+  },
+  "tiles": [
+    {
+      "id": "t1",
+      "x": 1200,
+      "y": 680,
+      "type": "start",
+      "next": [
+        "t2"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t2",
+      "x": 1040,
+      "y": 680,
+      "type": "minigame",
+      "next": [
+        "t3"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t3",
+      "x": 880,
+      "y": 720,
+      "type": "points-minus",
+      "next": [
+        "ix4"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "ix4",
+      "x": 720,
+      "y": 680,
+      "type": "intersection",
+      "next": [
+        "t6",
+        "t12"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t6",
+      "x": 800,
+      "y": 560,
+      "type": "cage",
+      "next": [
+        "t19"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t7",
+      "x": 800,
+      "y": 440,
+      "type": "cage",
+      "next": [
+        "t20"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t8",
+      "x": 800,
+      "y": 320,
+      "type": "cage",
+      "next": [
+        "ix18"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t9",
+      "x": 880,
+      "y": 200,
+      "type": "cage",
+      "next": [
+        "t10"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t10",
+      "x": 1040,
+      "y": 200,
+      "type": "cage",
+      "next": [
+        "t11"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t11",
+      "x": 1160,
+      "y": 200,
+      "type": "goal",
+      "next": [],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t12",
+      "x": 560,
+      "y": 720,
+      "type": "normal",
+      "next": [
+        "t13"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t13",
+      "x": 400,
+      "y": 600,
+      "type": "minigame",
+      "next": [
+        "t17"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t14",
+      "x": 280,
+      "y": 360,
+      "type": "minigame",
+      "next": [
+        "t15"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t15",
+      "x": 360,
+      "y": 200,
+      "type": "minigame",
+      "next": [
+        "t16"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t16",
+      "x": 520,
+      "y": 160,
+      "type": "minigame",
+      "next": [
+        "ix18"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t17",
+      "x": 320,
+      "y": 520,
+      "type": "item",
+      "next": [
+        "t14"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "ix18",
+      "x": 760,
+      "y": 160,
+      "type": "intersection",
+      "next": [
+        "t9"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t19",
+      "x": 680,
+      "y": 520,
+      "type": "item",
+      "next": [
+        "t7"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    },
+    {
+      "id": "t20",
+      "x": 680,
+      "y": 360,
+      "type": "item",
+      "next": [
+        "t8"
+      ],
+      "isKeySpawn": false,
+      "bidirectional": false
+    }
+  ],
+  "startTileId": "",
+  "winCondition": "goal",
+  "keyObjectCount": 0
+}

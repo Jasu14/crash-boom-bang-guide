@@ -1,0 +1,22 @@
+{
+  "appId": "com.crashboombang.guide",
+  "productName": "Crash Boom Bang - Speedrun Assistant",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "electron/**/*",
+    "frontend/dist/crash-boom-bang-guide/browser/**/*"
+  ],
+  "win": {
+    "target": "nsis",
+    "icon": "frontend/public/favicon.ico"
+  },
+  "nsis": {
+    "oneClick": true,
+    "allowToChangeInstallationDirectory": false,
+    "installerIcon": "frontend/public/favicon.ico",
+    "uninstallerIcon": "frontend/public/favicon.ico",
+    "shortcutName": "Crash Boom Bang Guide"
+  }
+}

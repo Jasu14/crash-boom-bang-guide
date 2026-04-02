@@ -1,0 +1,11 @@
+{
+  "id": "volcano",
+  "name": { "en": "Volcano", "es": "Volcán" },
+  "winCondition": "collect",
+  "startTileId": "t1",
+  "keyObjectCount": 3,
+  "tiles": [
+    { "id": "t1", "x": 50, "y": 250, "type": "start", "next": ["t2"], "isKeySpawn": false },
+    { "id": "t2", "x": 150, "y": 250, "type": "normal", "next": [], "isKeySpawn": false }
+  ]
+}
