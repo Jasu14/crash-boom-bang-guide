@@ -2,7 +2,7 @@ import { Component, input, output } from '@angular/core';
 import { TranslatePipe } from '../../shared/pipes/translate.pipe';
 import { TranslationService } from '../../core/services/translation.service';
 import { KeyObjectState } from '../../core/models/game-state.model';
-import { BoardMap } from '../../core/models/tile.model';
+import { BoardMap, allTiles } from '../../core/models/tile.model';
 import { inject } from '@angular/core';
 
 @Component({
@@ -202,7 +202,7 @@ export class ObjectTrackerComponent {
   }
 
   getTileLabel(tileId: string): string {
-    const tile = this.board().tiles.find((t) => t.id === tileId);
+    const tile = allTiles(this.board()).find((t) => t.id === tileId);
     if (tile?.label) {
       return this.translation.localized(tile.label);
     }
@@ -210,7 +210,7 @@ export class ObjectTrackerComponent {
   }
 
   getTileType(tileId: string): string {
-    return this.board().tiles.find((t) => t.id === tileId)?.type ?? 'normal';
+    return allTiles(this.board()).find((t) => t.id === tileId)?.type ?? 'normal';
   }
 
   capitalize(s: string): string {

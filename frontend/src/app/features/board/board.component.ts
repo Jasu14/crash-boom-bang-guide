@@ -6,7 +6,7 @@ import { GameStateService } from '../../core/services/game-state.service';
 import { MapLoaderService } from '../../core/services/map-loader.service';
 import { PathfinderService } from '../../core/services/pathfinder.service';
 import { StrategyService } from '../../core/services/strategy.service';
-import { BoardMap, Tile } from '../../core/models/tile.model';
+import { BoardMap, Tile, subZoneAsBoard } from '../../core/models/tile.model';
 import { Recommendation, RiskAssessment } from '../../core/models/strategy.model';
 import { BoardMapComponent, TileClickEvent } from './board-map.component';
 import { ObjectTrackerComponent } from './object-tracker.component';
@@ -38,10 +38,34 @@ import { StrategyPanelComponent } from './strategy-panel.component';
           </div>
         </div>
 
+        @if (boardData.subZones?.length) {
+          <div class="zone-toggle">
+            <button
+              class="zone-btn"
+              [class.active]="viewZone() === 'main'"
+              (click)="viewZone.set('main')"
+            >
+              {{ 'board.mainZone' | translate }}
+            </button>
+            @for (zone of boardData.subZones; track zone.id) {
+              <button
+                class="zone-btn"
+                [class.active]="viewZone() === zone.id"
+                (click)="viewZone.set(zone.id)"
+              >
+                {{ translation.localized(zone.name) }}
+              </button>
+            }
+            @if (gameState.currentZone() !== 'main') {
+              <span class="zone-warning">{{ 'board.cageWarning' | translate }}</span>
+            }
+          </div>
+        }
+
         <div class="board-content">
           <div class="board-main">
             <app-board-map
-              [board]="boardData"
+              [board]="displayBoard() ?? boardData"
               [currentTileId]="gameState.currentTileId()"
               [objectStatuses]="objectStatusMap()"
               [flippedTileIds]="gameState.flippedTiles()"
@@ -177,6 +201,56 @@ import { StrategyPanelComponent } from './strategy-panel.component';
       font-style: italic;
       margin-left: auto;
     }
+    .zone-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 0.75rem;
+    }
+    .zone-btn {
+      padding: 0.5rem 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 2px solid rgba(255, 123, 0, 0.2);
+      transition: all 0.15s;
+    }
+    .zone-btn {
+      border-right: none;
+      border-radius: 0;
+    }
+    .zone-btn:first-child {
+      border-radius: var(--border-radius) 0 0 var(--border-radius);
+    }
+    .zone-btn:last-of-type {
+      border-radius: 0 var(--border-radius) var(--border-radius) 0;
+      border-right: 2px solid rgba(255, 123, 0, 0.2);
+    }
+    .zone-btn.active + .zone-btn,
+    .zone-btn:last-of-type.active {
+      border-right-color: var(--color-orange);
+    }
+    .zone-btn.active {
+      background: var(--color-orange);
+      color: #fff;
+      border-color: var(--color-orange);
+    }
+    .zone-btn:not(.active):hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+    .zone-warning {
+      margin-left: 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-red);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
     .loading {
       text-align: center;
       padding: 4rem;
@@ -194,7 +268,18 @@ export class BoardComponent implements OnInit {
   private readonly router = inject(Router);
 
   readonly board = signal<BoardMap | null>(null);
+  readonly viewZone = signal<string>('main');
   readonly recommendation = signal<Recommendation | null>(null);
+
+  readonly displayBoard = computed(() => {
+    const boardData = this.board();
+    if (!boardData) return null;
+    const zone = this.viewZone();
+    if (zone !== 'main') {
+      return subZoneAsBoard(boardData, zone) ?? boardData;
+    }
+    return boardData;
+  });
 
   readonly objectStatusMap = computed(() => {
     const map = new Map<string, string>();
@@ -234,7 +319,8 @@ export class BoardComponent implements OnInit {
   onTileClick(event: TileClickEvent): void {
     switch (event.action) {
       case 'set-position':
-        this.gameState.setCurrentTile(event.tile.id);
+        this.gameState.setCurrentTile(event.tile.id, this.board()!);
+        this.viewZone.set(this.gameState.currentZone());
         this.updateStrategy();
         break;
       case 'cycle-object':
@@ -268,7 +354,7 @@ export class BoardComponent implements OnInit {
   }
 
   private updateStrategy(): void {
-    const boardData = this.board();
+    const boardData = this.displayBoard();
     const currentTile = this.gameState.currentTileId();
     if (!boardData || !currentTile) {
       this.recommendation.set(null);

@@ -23,6 +23,13 @@ export interface Tile {
   description?: Record<string, string>;
 }
 
+export interface SubZone {
+  id: string;
+  name: Record<string, string>;
+  tiles: Tile[];
+  entryTileId: string;
+}
+
 export interface BoardMap {
   id: string;
   name: Record<string, string>;
@@ -31,6 +38,35 @@ export interface BoardMap {
   goalTileId?: string;
   keyObjectCount?: number;
   winCondition: 'goal' | 'collect' | 'manual';
+  subZones?: SubZone[];
+}
+
+/** Returns all tiles from the main map and every sub-zone. */
+export function allTiles(board: BoardMap): Tile[] {
+  if (!board.subZones?.length) return board.tiles;
+  return board.subZones.reduce(
+    (acc, zone) => [...acc, ...zone.tiles],
+    [...board.tiles],
+  );
+}
+
+/** Projects a specific sub-zone as a BoardMap so BoardMapComponent can render it unchanged. */
+export function subZoneAsBoard(board: BoardMap, zoneId: string): BoardMap | null {
+  const zone = board.subZones?.find((z) => z.id === zoneId);
+  if (!zone) return null;
+  return {
+    ...board,
+    tiles: zone.tiles,
+    startTileId: zone.entryTileId,
+    subZones: undefined,
+  };
+}
+
+/** Finds which sub-zone a tile belongs to (if any). Returns the zone id or null. */
+export function findTileZone(board: BoardMap, tileId: string): string | null {
+  if (board.tiles.some((t) => t.id === tileId)) return null;
+  const zone = board.subZones?.find((z) => z.tiles.some((t) => t.id === tileId));
+  return zone?.id ?? null;
 }
 
 export const LEVEL_ORDER = [

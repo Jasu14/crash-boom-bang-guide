@@ -123,12 +123,18 @@ export interface TileClickEvent {
 
             <!-- Flipped indicator -->
             @if (isFlipped(tile.id)) {
+              <circle
+                [attr.cx]="tile.x"
+                [attr.cy]="tile.y"
+                [attr.r]="tileRadius + 2"
+                class="flipped-ring"
+              />
               <text
                 [attr.x]="tile.x"
-                [attr.y]="tile.y + tileRadius + 14"
-                class="flipped-icon"
+                [attr.y]="tile.y + tileRadius + 15"
+                class="flipped-label"
                 text-anchor="middle"
-              >&#128260;</text>
+              >&#10003;</text>
             }
 
             <!-- Tile label -->
@@ -213,8 +219,16 @@ export interface TileClickEvent {
       font-size: 14px;
       pointer-events: none;
     }
-    .flipped-icon {
-      font-size: 12px;
+    .flipped-ring {
+      fill: rgba(67, 160, 71, 0.15);
+      stroke: var(--color-green);
+      stroke-width: 2.5;
+      stroke-dasharray: 5 3;
+    }
+    .flipped-label {
+      font-size: 14px;
+      fill: var(--color-green);
+      font-weight: 700;
       pointer-events: none;
     }
     .status-dot {
@@ -351,13 +365,19 @@ export class BoardMapComponent {
   }
 
   onTileClick(tile: Tile, event: MouseEvent): void {
-    if (tile.isKeySpawn && event.shiftKey) {
-      this.tileClick.emit({ tile, action: 'cycle-object' });
-    } else if (tile.type === 'minigame' && tile.isKeySpawn && event.ctrlKey) {
-      this.tileClick.emit({ tile, action: 'flip-tile' });
-    } else {
-      this.tileClick.emit({ tile, action: 'set-position' });
+    if (event.shiftKey) {
+      if (tile.isKeySpawn) {
+        this.tileClick.emit({ tile, action: 'cycle-object' });
+      }
+      return;
     }
+    if (event.ctrlKey) {
+      if (tile.type === 'minigame') {
+        this.tileClick.emit({ tile, action: 'flip-tile' });
+      }
+      return;
+    }
+    this.tileClick.emit({ tile, action: 'set-position' });
   }
 
   private perpOffset(a: Tile, b: Tile, sign: number): { x: number; y: number } {

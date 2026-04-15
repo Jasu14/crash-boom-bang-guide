@@ -47,7 +47,10 @@
       "cage": "Cage",
       "intersection": "Intersection"
     },
-    "cageWarning": "Go to alternate map! Recommendation: Return ASAP"
+    "cageWarning": "Go to alternate map! Recommendation: Return ASAP",
+    "mainZone": "Main Map",
+    "subZoneName": "Sub Area",
+    "inSubZone": "Currently in sub-area"
   },
   "strategy": {
     "title": "Strategy Advisor",

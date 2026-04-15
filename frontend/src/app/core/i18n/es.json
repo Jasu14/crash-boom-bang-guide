@@ -47,7 +47,10 @@
       "cage": "Jaula",
       "intersection": "Intersección"
     },
-    "cageWarning": "¡Mapa alternativo! Recomendación: Vuelve al mapa principal"
+    "cageWarning": "¡Mapa alternativo! Recomendación: Vuelve al mapa principal",
+    "mainZone": "Mapa Principal",
+    "subZoneName": "Sub-zona",
+    "inSubZone": "Actualmente en la sub-zona"
   },
   "strategy": {
     "title": "Asesor de Estrategia",

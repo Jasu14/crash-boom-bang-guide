@@ -12,12 +12,16 @@ export interface ForcedMoveItems {
   move6: number;
 }
 
+/** 'main' for the primary map, or a sub-zone id string. */
+export type ZoneId = 'main' | (string & {});
+
 export interface GameState {
   mode: GameMode;
   magnifyingGlasses: number;
   spatulas: number;
   currentLevelIndex: number;
   currentTileId: string | null;
+  currentZone: ZoneId;
   keyObjects: KeyObjectState[];
   flippedTiles: string[];
   items: ForcedMoveItems;
@@ -30,6 +34,7 @@ export function createInitialGameState(mode: GameMode): GameState {
     spatulas: 0,
     currentLevelIndex: 0,
     currentTileId: null,
+    currentZone: 'main',
     keyObjects: [],
     flippedTiles: [],
     items: { move1: 0, move3: 0, move6: 0 },

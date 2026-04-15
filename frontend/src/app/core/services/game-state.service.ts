@@ -2,10 +2,11 @@ import { Injectable, signal, computed } from '@angular/core';
 import {
   GameState,
   GameMode,
+  ZoneId,
   KeyObjectState,
   createInitialGameState,
 } from '../models/game-state.model';
-import { LEVEL_ORDER, BoardMap } from '../models/tile.model';
+import { LEVEL_ORDER, BoardMap, allTiles, findTileZone } from '../models/tile.model';
 
 @Injectable({ providedIn: 'root' })
 export class GameStateService {
@@ -20,6 +21,7 @@ export class GameStateService {
   readonly items = computed(() => this._state().items);
   readonly spatulas = computed(() => this._state().spatulas);
   readonly magnifyingGlasses = computed(() => this._state().magnifyingGlasses);
+  readonly currentZone = computed(() => this._state().currentZone);
   readonly isLastLevel = computed(
     () => this._state().currentLevelIndex >= LEVEL_ORDER.length - 1,
   );
@@ -35,12 +37,14 @@ export class GameStateService {
     this._state.set(state);
   }
 
-  setCurrentTile(tileId: string): void {
-    this._state.update((s) => ({ ...s, currentTileId: tileId }));
+  setCurrentTile(tileId: string, board?: BoardMap): void {
+    const subZoneId = board ? findTileZone(board, tileId) : null;
+    const zone: ZoneId = subZoneId ?? 'main';
+    this._state.update((s) => ({ ...s, currentTileId: tileId, currentZone: zone }));
   }
 
   initKeyObjects(board: BoardMap): void {
-    const keySpawnTiles = board.tiles.filter((t) => t.isKeySpawn);
+    const keySpawnTiles = allTiles(board).filter((t) => t.isKeySpawn);
     const keyObjects: KeyObjectState[] = keySpawnTiles.map((t) => ({
       tileId: t.id,
       status: 'possible' as const,
@@ -71,6 +75,7 @@ export class GameStateService {
 
   flipTile(tileId: string): void {
     this._state.update((s) => {
+      console.log('[flipTile]', { tileId, spatulas: s.spatulas, alreadyFlipped: s.flippedTiles.includes(tileId) });
       if (s.spatulas <= 0 || s.flippedTiles.includes(tileId)) return s;
       return {
         ...s,
@@ -104,6 +109,7 @@ export class GameStateService {
       ...s,
       currentLevelIndex: s.currentLevelIndex + 1,
       currentTileId: null,
+      currentZone: 'main',
       keyObjects: [],
       flippedTiles: [],
     }));
